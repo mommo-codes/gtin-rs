@@ -1,5 +1,4 @@
-//! GS1 Mod-10 check digit computation, validation, and the Swedish
-//! weight-based item rule.
+//! GS1 Mod-10 check digit computation and validation.
 
 use crate::clean::{clean, pad_left};
 
@@ -71,21 +70,4 @@ pub fn validate(input: &str) -> bool {
         Some(expected) => actual.starts_with(expected),
         None => false,
     }
-}
-
-/// Return `true` if the check digit is invalid — the Swedish retail rule.
-///
-/// Variable-weight items (deli meats, cheese, bulk goods) carry an
-/// intentionally wrong check digit so POS systems can recognise that price
-/// and weight are encoded in the GTIN itself. By definition this is exactly
-/// `!validate(input)`.
-///
-/// ```
-/// use gtin::is_weight_based;
-/// assert!(!is_weight_based("7350053850019")); // valid → not weight-based
-/// assert!(is_weight_based("7350053850018"));  // invalid → weight-based
-/// ```
-#[must_use]
-pub fn is_weight_based(input: &str) -> bool {
-    !validate(input)
 }

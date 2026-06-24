@@ -97,8 +97,6 @@ pub struct GtinInfo {
     pub format: GtinFormat,
     /// Whether the check digit is correct.
     pub is_valid: bool,
-    /// `!is_valid` — the Swedish POS weight-based item rule.
-    pub is_weight_based: bool,
     /// The actual last digit of `gtin14`.
     pub check_digit: char,
     /// What the check digit should be per GS1 Mod-10.
@@ -109,15 +107,10 @@ impl fmt::Display for GtinInfo {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "{} ({}, {}{})",
+            "{} ({}, {})",
             self.canonical,
             self.format,
-            if self.is_valid { "valid" } else { "invalid" },
-            if self.is_weight_based {
-                ", weight-based"
-            } else {
-                ""
-            }
+            if self.is_valid { "valid" } else { "invalid" }
         )
     }
 }

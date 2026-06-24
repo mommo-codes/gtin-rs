@@ -19,12 +19,6 @@
 //! assert_eq!(info.format, GtinFormat::Ean13);
 //! ```
 //!
-//! # Swedish weight-based items
-//!
-//! In Nordic retail, variable-weight items carry an intentionally wrong check
-//! digit so the POS recognises that price/weight is encoded in the GTIN.
-//! [`is_weight_based`] exposes this rule and is always `!validate(input)`.
-//!
 //! # Error handling
 //!
 //! String-transforming functions return `Option<String>` and yield `None`
@@ -42,7 +36,7 @@ pub(crate) mod normalize;
 pub(crate) mod types;
 
 pub use analyze::analyze;
-pub use check::{compute_check_digit, is_weight_based, validate};
+pub use check::{compute_check_digit, validate};
 pub use clean::clean;
 pub use format::{detect_format, strip_padding, to_gtin12, to_gtin13, to_gtin14, to_gtin8};
 pub use normalize::{normalize, with_check_digit};

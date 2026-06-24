@@ -1,0 +1,16 @@
+[package]
+name = "gtin-py"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+name = "gtin"             # this is what Python imports: `import gtin`
+crate-type = ["cdylib"]   # required for PyO3
+
+[dependencies]
+# Renamed to avoid colliding with this crate's own lib name (`gtin`), which is
+# the Python import name. The core crate is referenced as `gtin_core`.
+gtin_core = { path = "../gtin", package = "gtin" }
+pyo3 = { version = "0.21", features = ["extension-module"] }

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "gtin"
+requires-python = ">=3.9"
+description = "Python bindings for the gtin Rust crate — GS1 GTIN validation, normalization, and analysis"
+license = { text = "MIT" }
+dynamic = ["version"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+]
+
+[tool.maturin]
+module-name = "gtin"
+manifest-path = "Cargo.toml"

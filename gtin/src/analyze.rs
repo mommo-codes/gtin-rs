@@ -19,13 +19,11 @@ use crate::types::{GtinError, GtinInfo};
 /// assert_eq!(info.canonical, "7350053850019");
 /// assert_eq!(info.format, GtinFormat::Ean13);
 /// assert!(info.is_valid);
-/// assert!(!info.is_weight_based);
 /// assert_eq!(info.check_digit, '9');
 /// assert_eq!(info.expected_check_digit, '9');
 ///
 /// let bad = analyze("7350053850018").unwrap();
 /// assert!(!bad.is_valid);
-/// assert!(bad.is_weight_based);
 /// assert_eq!(bad.check_digit, '8');
 /// assert_eq!(bad.expected_check_digit, '9');
 /// ```
@@ -54,7 +52,6 @@ pub fn analyze(input: &str) -> Result<GtinInfo, GtinError> {
         canonical,
         format: detect_format(input),
         is_valid,
-        is_weight_based: !is_valid,
         check_digit,
         expected_check_digit,
     })

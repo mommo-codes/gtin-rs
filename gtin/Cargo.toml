@@ -1,0 +1,16 @@
+[package]
+name = "gtin"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "GS1 GTIN validation, normalization, and analysis (EAN-8, UPC-A, EAN-13, GTIN-14)"
+repository = "https://github.com/mommo-codes/gtin-rs"
+keywords = ["gtin", "ean", "upc", "gs1", "barcode"]
+categories = ["data-structures", "parsing"]
+readme = "../README.md"
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1" # only for stress/property tests

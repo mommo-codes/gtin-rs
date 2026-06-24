@@ -129,36 +129,6 @@ fn validate_messy_but_valid() {
 }
 
 // ---------------------------------------------------------------------------
-// is_weight_based()
-// ---------------------------------------------------------------------------
-
-#[test]
-fn weight_based_false_for_valid() {
-    assert!(!is_weight_based("7350053850019"));
-}
-
-#[test]
-fn weight_based_true_for_invalid() {
-    assert!(is_weight_based("7350053850018"));
-}
-
-#[test]
-fn weight_based_is_complement_of_validate() {
-    for s in [
-        "7350053850019",
-        "7350053850018",
-        "012345678905",
-        "12345670",
-        "",
-        "abc",
-        "00000000000000",
-        "99999999999999",
-    ] {
-        assert_eq!(is_weight_based(s), !validate(s), "mismatch for {s:?}");
-    }
-}
-
-// ---------------------------------------------------------------------------
 // with_check_digit()
 // ---------------------------------------------------------------------------
 
@@ -222,8 +192,8 @@ fn normalize_empty() {
 }
 
 #[test]
-fn normalize_dedups_valid_and_weight_based() {
-    // A valid GTIN and its weight-based twin share the same normalized key.
+fn normalize_dedups_regardless_of_check_digit() {
+    // A GTIN and a copy with a different check digit share a normalized key.
     assert_eq!(normalize("7350053850019"), normalize("7350053850018"));
 }
 
@@ -399,7 +369,6 @@ fn analyze_valid_ean13_all_fields() {
     assert_eq!(info.canonical, "7350053850019");
     assert_eq!(info.format, GtinFormat::Ean13);
     assert!(info.is_valid);
-    assert!(!info.is_weight_based);
     assert_eq!(info.check_digit, '9');
     assert_eq!(info.expected_check_digit, '9');
 }
@@ -408,7 +377,6 @@ fn analyze_valid_ean13_all_fields() {
 fn analyze_invalid_check_digit() {
     let info = analyze("7350053850018").unwrap();
     assert!(!info.is_valid);
-    assert!(info.is_weight_based);
     assert_eq!(info.check_digit, '8');
     assert_eq!(info.expected_check_digit, '9');
 }
@@ -477,7 +445,6 @@ fn never_panics_on_weird_input() {
     for s in inputs {
         let _ = clean(s);
         let _ = validate(s);
-        let _ = is_weight_based(s);
         let _ = compute_check_digit(s);
         let _ = with_check_digit(s);
         let _ = normalize(s);

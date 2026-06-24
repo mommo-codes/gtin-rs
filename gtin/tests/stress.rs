@@ -53,14 +53,7 @@ proptest! {
         prop_assert_eq!(twice, once);
     }
 
-    /// Invariant 5 — is_weight_based is the complement of validate, for ANY
-    /// input (including non-digit and empty strings).
-    #[test]
-    fn invariant_weight_based_complement(x in ".*") {
-        prop_assert_eq!(is_weight_based(&x), !validate(&x));
-    }
-
-    /// Invariant 6 — strip_padding round-trips through to_gtin14.
+    /// Invariant 5 — strip_padding round-trips through to_gtin14.
     #[test]
     fn invariant_strip_padding_roundtrip(x in "[0-9]{1,14}") {
         let stripped = strip_padding(&x).expect("non-empty");
