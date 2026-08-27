@@ -1,3 +1,28 @@
+> ## Superseded by [barkod](https://github.com/mommo-codes/barkod)
+>
+> This repository is archived. It was written before the GTIN audit that
+> measured every call site across CatalogOS and Tiger Scanner against
+> production data, and several of its decisions did not survive that audit:
+>
+> - **`canonical` here means the *shortest* form.** In barkod, and in every
+>   database table that stores one, canonical means GTIN-14. Two meanings for
+>   that word is the one thing a shared GTIN library cannot afford, which is
+>   why barkod is a new package rather than a new version of this one.
+> - **`normalize` pads anything with digits**, so `normalize("0")` returns the
+>   valid-looking key `00000000000000`. Measured in production, that behaviour
+>   made blank cells, junk and manual-entry sentinels all match each other and
+>   report a 100% match rate.
+> - **`with_check_digit` recomputes the check digit.** For a variable-weight
+>   in-store code the "wrong" check digit is correct data, and recomputing it
+>   invents an identifier.
+> - **`analyze` returns `Err` for empty and over-length input.** barkod
+>   classifies instead: 109 register rows and 2,429 catalog rows are live
+>   products that fail GS1 Mod-10 by design, and a validity gate refuses real
+>   inventory.
+>
+> barkod covers everything below plus GS1 allocation classification, and ships
+> to Rust, Python **and** TypeScript from one source.
+
 # gtin
 
 A Cargo workspace for working with **GTINs** (Global Trade Item Numbers — the
